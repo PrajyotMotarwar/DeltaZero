@@ -1,0 +1,2 @@
+# Development only
+Follow README first. Docker Desktop users can run scripts/local.ps1 up then scripts/local.ps1 down. The data mount expects host import first. Default SQLite lives in data inside Compose. Remove any conflicting DATABASE_URL from the development environment or supply a container-visible database. Optional postgres profile needs a matching DSN and manual startup. Redis is provisioned only. No public deployment.

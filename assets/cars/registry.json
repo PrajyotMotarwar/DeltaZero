@@ -1,0 +1,421 @@
+[
+  {
+    "id": "2026-aston-martin-amr26",
+    "name": "2026 Aston Martin Amr26",
+    "team": "2026 Aston Martin Amr26",
+    "season": 2026,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/2026-aston-martin-amr26.glb",
+    "source_path": "F1/F1 cars/2026-aston-martin-amr26.zip",
+    "size_bytes": 39702500,
+    "featured": true,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "2026"
+    }
+  },
+  {
+    "id": "2026-audi-r26",
+    "name": "2026 Audi R26",
+    "team": "2026 Audi R26",
+    "season": 2026,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/2026-audi-r26.glb",
+    "source_path": "F1/F1 cars/2026-audi-r26.zip",
+    "size_bytes": 41885212,
+    "featured": true,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "2026"
+    }
+  },
+  {
+    "id": "2026-mclaren-mcl40",
+    "name": "2026 Mclaren Mcl40",
+    "team": "2026 Mclaren Mcl40",
+    "season": 2026,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/2026-mclaren-mcl40.glb",
+    "source_path": "F1/F1 cars/2026-mclaren-mcl40.zip",
+    "size_bytes": 37085912,
+    "featured": true,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "2026"
+    }
+  },
+  {
+    "id": "2026-rb22",
+    "name": "2026 Red Bull RB22",
+    "team": "Red Bull Racing",
+    "season": 2026,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/2026_redbull_rb22.glb",
+    "source_path": "F1/F1 cars/2026_redbull_rb22.glb",
+    "size_bytes": 30730112,
+    "featured": true,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "Unverified (check source page)",
+    "attribution": "F1/F1 cars collection",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "2026",
+      "dry_mass_kg": 768.0
+    }
+  },
+  {
+    "id": "2018-ferrari-sf71h",
+    "name": "2018 Ferrari Sf71H",
+    "team": "2018 Ferrari Sf71H",
+    "season": 2018,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/2018-ferrari-sf71h.glb",
+    "source_path": "F1/F1 cars/2018-ferrari-sf71h.zip",
+    "size_bytes": 23702140,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "2018"
+    }
+  },
+  {
+    "id": "2009-renault-r29",
+    "name": "2009 Renault R29",
+    "team": "2009 Renault R29",
+    "season": 2009,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/2009-renault-r29.glb",
+    "source_path": "F1/F1 cars/2009-renault-r29.zip",
+    "size_bytes": 46028364,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "2009"
+    }
+  },
+  {
+    "id": "2000-ferrari-f2000",
+    "name": "2000 Ferrari F2000",
+    "team": "2000 Ferrari F2000",
+    "season": 2000,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/2000-ferrari-f2000.glb",
+    "source_path": "F1/F1 cars/2000-ferrari-f2000.zip",
+    "size_bytes": 45557372,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "2000"
+    }
+  },
+  {
+    "id": "1997-williams-fw19",
+    "name": "1997 Williams Fw19",
+    "team": "1997 Williams Fw19",
+    "season": 1997,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1997-williams-fw19.glb",
+    "source_path": "F1/F1 cars/1997-williams-fw19.zip",
+    "size_bytes": 6081228,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1997"
+    }
+  },
+  {
+    "id": "1983-mclaren-mp41",
+    "name": "1983 Mclaren Mp41",
+    "team": "1983 Mclaren Mp41",
+    "season": 1983,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1983-mclaren-mp41.glb",
+    "source_path": "F1/F1 cars/1983-mclaren-mp41.zip",
+    "size_bytes": 25955812,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1983"
+    }
+  },
+  {
+    "id": "1983-williams-fw08c",
+    "name": "1983 Williams Fw08C",
+    "team": "1983 Williams Fw08C",
+    "season": 1983,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1983-williams-fw08c.glb",
+    "source_path": "F1/F1 cars/1983-williams-fw08c.zip",
+    "size_bytes": 23522444,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1983"
+    }
+  },
+  {
+    "id": "1981-lotus-88",
+    "name": "1981 Lotus 88",
+    "team": "1981 Lotus 88",
+    "season": 1981,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1981-lotus-88.glb",
+    "source_path": "F1/F1 cars/1981-lotus-88.zip",
+    "size_bytes": 5612108,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1981"
+    }
+  },
+  {
+    "id": "1979-williams-fw07",
+    "name": "1979 Williams Fw07",
+    "team": "1979 Williams Fw07",
+    "season": 1979,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1979-williams-fw07.glb",
+    "source_path": "F1/F1 cars/1979-williams-fw07.zip",
+    "size_bytes": 23863128,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1979"
+    }
+  },
+  {
+    "id": "1978-brabham-bt46b",
+    "name": "1978 Brabham Bt46B",
+    "team": "1978 Brabham Bt46B",
+    "season": 1978,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1978-brabham-bt46b.glb",
+    "source_path": "F1/F1 cars/1978-brabham-bt46b.zip",
+    "size_bytes": 19208816,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1978"
+    }
+  },
+  {
+    "id": "1976-ferrari-312t",
+    "name": "1976 Ferrari 312T",
+    "team": "1976 Ferrari 312T",
+    "season": 1976,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1976-ferrari-312t.glb",
+    "source_path": "F1/F1 cars/1976-ferrari-312t.zip",
+    "size_bytes": 6706888,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1976"
+    }
+  },
+  {
+    "id": "1975-fittipaldi-fd02",
+    "name": "1975 Fittipaldi Fd02",
+    "team": "1975 Fittipaldi Fd02",
+    "season": 1975,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1975-fittipaldi-fd02.glb",
+    "source_path": "F1/F1 cars/1975-fittipaldi-fd02.zip",
+    "size_bytes": 25237496,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1975"
+    }
+  },
+  {
+    "id": "1972-lotus-72d",
+    "name": "1972 Lotus 72D",
+    "team": "1972 Lotus 72D",
+    "season": 1972,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1972-lotus-72d.glb",
+    "source_path": "F1/F1 cars/1972-lotus-72d.zip",
+    "size_bytes": 6115060,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1972"
+    }
+  },
+  {
+    "id": "1972-tyrrell-002",
+    "name": "1972 Tyrrell 002",
+    "team": "1972 Tyrrell 002",
+    "season": 1972,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1972-tyrrell-002.glb",
+    "source_path": "F1/F1 cars/1972-tyrrell-002.zip",
+    "size_bytes": 2747148,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1972"
+    }
+  },
+  {
+    "id": "1967-ferrari-312",
+    "name": "1967 Ferrari 312",
+    "team": "1967 Ferrari 312",
+    "season": 1967,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1967-ferrari-312.glb",
+    "source_path": "F1/F1 cars/1967-ferrari-312.zip",
+    "size_bytes": 8990432,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1967"
+    }
+  },
+  {
+    "id": "1965-honda-ra272",
+    "name": "1965 Honda Ra272",
+    "team": "1965 Honda Ra272",
+    "season": 1965,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1965-honda-ra272.glb",
+    "source_path": "F1/F1 cars/1965-honda-ra272.zip",
+    "size_bytes": 19877136,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1965"
+    }
+  },
+  {
+    "id": "1949-ferrari-166-fl",
+    "name": "1949 Ferrari 166 Fl",
+    "team": "1949 Ferrari 166 Fl",
+    "season": 1949,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/1949-ferrari-166-fl.glb",
+    "source_path": "F1/F1 cars/1949-ferrari-166-fl.zip",
+    "size_bytes": 13156184,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "1949"
+    }
+  },
+  {
+    "id": "centreline-downwash-generating-wing-on-redbull",
+    "name": "Centreline Downwash Generating Wing On Redbull",
+    "team": "Centreline Downwash Generating Wing On Redbull",
+    "season": null,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/centreline-downwash-generating-wing-on-redbull.glb",
+    "source_path": "F1/F1 cars/centreline-downwash-generating-wing-on-redbull.zip",
+    "size_bytes": 8195888,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "Special"
+    }
+  },
+  {
+    "id": "redbull-rb7-at-showrun",
+    "name": "Redbull Rb7 At Showrun",
+    "team": "Redbull Rb7 At Showrun",
+    "season": null,
+    "format": "glb",
+    "asset_type": "Visual 3D Mesh (GLB)",
+    "url": "/assets/cars/redbull-rb7-at-showrun.glb",
+    "source_path": "F1/F1 cars/redbull-rb7-at-showrun.zip",
+    "size_bytes": 6221472,
+    "featured": false,
+    "coordinate_system": "glTF Right-Handed Y-Up (meters)",
+    "license": "CC BY (Sketchfab)",
+    "attribution": "Dave Love (Sketchfab: Tyler_Dave)",
+    "simulation_compatibility": "Visual mesh only; uses configurable DeltaZero physics profile",
+    "specs": {
+      "regulation_era": "Special"
+    }
+  }
+]

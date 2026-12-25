@@ -1,0 +1,2 @@
+# Local boundary
+Keep ports loopback only. Existing routes share data and lack authentication, rate limits and ownership controls. Use trusted local archives and joblib artifacts only. Never mount secrets into the frontend. Stop writers before copying SQLite and the processed folder to private backup storage. Restore into a separate directory and run tests before switching. Avoid concurrent import, training and reads.

@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-25T09:46:59.859948+00:00",
+  "models": [
+    {
+      "model_id": "model_a_lap_time",
+      "target": "lap_duration (seconds)",
+      "split": "Chronological by event (20 train / 4 val / 5 test events)",
+      "rows": {
+        "train": 18114,
+        "val": 3993,
+        "test": 5077
+      },
+      "best_model": "ridge_baseline",
+      "baseline_prev_lap_mae": 0.8884,
+      "candidates": {
+        "ridge_baseline": {
+          "val_mae": 0.8859,
+          "test_mae": 0.9531,
+          "test_rmse": 1.7462,
+          "test_r2": 0.9711
+        },
+        "random_forest": {
+          "val_mae": 1.1945,
+          "test_mae": 1.0434,
+          "test_rmse": 1.7427,
+          "test_r2": 0.9712
+        },
+        "xgboost": {
+          "val_mae": 7.1229,
+          "test_mae": 5.9429,
+          "test_rmse": 6.5541,
+          "test_r2": 0.5931
+        },
+        "lightgbm": {
+          "val_mae": 1.3138,
+          "test_mae": 1.2402,
+          "test_rmse": 1.8566,
+          "test_r2": 0.9674
+        }
+      },
+      "artifact": "ml\\artifacts\\lap_time_model.joblib",
+      "duration_sec": 4.24,
+      "mlflow_run_id": null
+    },
+    {
+      "model_id": "model_b_tyre_degradation",
+      "target": "deg_delta_sec (estimated lap-time degradation vs stint best, NOT physical tread wear)",
+      "rows": {
+        "train": 42682,
+        "test": 11348
+      },
+      "metrics": {
+        "ridge_mae": 0.9537,
+        "rf_mae": 1.024,
+        "rf_rmse": 1.5042,
+        "rf_r2": -0.1513
+      },
+      "compound_slopes_sec_per_lap": {
+        "SOFT": -0.0134,
+        "MEDIUM": -0.0021,
+        "HARD": -0.0064
+      },
+      "artifact": "ml\\artifacts\\tyre_degradation_model.joblib",
+      "duration_sec": 0.64
+    },
+    {
+      "model_id": "model_d_race_outcome",
+      "target": "Win / Podium / Points calibrated probabilities",
+      "split": "Train 2014-2022, Val 2023, Held-out Test 2024",
+      "rows": {
+        "train": 3640,
+        "val": 437,
+        "test": 474
+      },
+      "metrics": {
+        "is_win": {
+          "best_model": "LogisticRegression",
+          "brier_score": 0.0345,
+          "log_loss": 0.1241,
+          "base_rate": 0.0506
+        },
+        "is_podium": {
+          "best_model": "LogisticRegression",
+          "brier_score": 0.0708,
+          "log_loss": 0.2311,
+          "base_rate": 0.1519
+        },
+        "is_points": {
+          "best_model": "LogisticRegression",
+          "brier_score": 0.1241,
+          "log_loss": 0.4017,
+          "base_rate": 0.5042
+        }
+      },
+      "artifact": "ml\\artifacts\\race_outcome_model.joblib",
+      "duration_sec": 0.54
+    },
+    {
+      "model_id": "model_e_incident_risk",
+      "target": "Probabilistic race incident-DNF likelihood (calibrated uncertainty, NOT deterministic prediction)",
+      "rows": {
+        "train_races": 204,
+        "test_races_2024": 24
+      },
+      "metrics": {
+        "test_2024_brier": 0.2932,
+        "global_historical_rate": 0.652
+      },
+      "artifact": "ml\\artifacts\\incident_risk_model.joblib",
+      "duration_sec": 0.06
+    },
+    {
+      "model_id": "model_f_telemetry_anomaly",
+      "target": "Statistical telemetry outlier detection (NOT mechanical failure diagnosis)",
+      "rows": {
+        "train": 17404,
+        "test_2026": 122912
+      },
+      "metrics": {
+        "iforest_test_anomaly_rate": 0.1814,
+        "zscore_3_5_rate": 0.122
+      },
+      "artifact": "ml\\artifacts\\telemetry_anomaly_model.joblib",
+      "duration_sec": 1.22
+    },
+    {
+      "model_id": "model_g_driver_analytics",
+      "drivers_profiled": 30,
+      "artifact": "ml\\artifacts\\driver_analytics.json"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Delivery order
+D1 approved A and B together. Keep all features in scope. Agree on source, identifiers, units and missing data before connecting each view. Run independent archive, simulation and infrastructure work alongside each other. Validate import before training and evaluate by held-out races before serving. Keep geographic and local coordinates separate. Gate production on authorization, migrations, integration and browser tests.

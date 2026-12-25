@@ -1,0 +1,2 @@
+# Document retrieval
+See [Operations](OPERATIONS.md). Six supplied PDFs produced 2066 local keyword passages. Pages use one-based PDF numbering. Chunk windows are 190 words with 30-word overlap. Duplicate content uses SHA-256. BGE-M3 returned 1024 dimensions. Migration dz001 creates a cosine HNSW index in PostgreSQL. A disposable fixture passed retrieval. Semantic indexing of the six PDFs has not been performed. AI Studio uses keyword search. Verify citations against original text.

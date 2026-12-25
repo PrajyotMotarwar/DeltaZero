@@ -1,0 +1,37 @@
+{
+  "title": "DeltaZero — Motorsport Intelligence & Simulation Overview",
+  "uid": "deltazero-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "API Request Rate (req/s)",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [{"expr": "sum(rate(deltazero_http_requests_total[1m])) by (status)"}]
+    },
+    {
+      "id": 2,
+      "title": "API Latency p95 (seconds)",
+      "type": "timeseries",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(deltazero_http_request_duration_seconds_bucket[5m])) by (le))"}]
+    },
+    {
+      "id": 3,
+      "title": "ML Inference Latency p95 (seconds)",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(deltazero_ml_inference_seconds_bucket[5m])) by (le, model_id))"}]
+    },
+    {
+      "id": 4,
+      "title": "Monte Carlo Simulation Runs",
+      "type": "stat",
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "targets": [{"expr": "sum(deltazero_simulations_total)"}]
+    }
+  ]
+}

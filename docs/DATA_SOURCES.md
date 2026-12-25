@@ -1,0 +1,2 @@
+# Local sources
+archive.zip supplies results and lap times. archive (1).zip provides one 192-sample Melbourne qualifying excerpt, driver 1. It ends at 95.5 s and does not cover the full reported lap. Coordinates remain local. Exclude archive (2).zip game packets from real weather. The 40 LineStrings come from Tomislav Bacinger's f1-circuits-master.zip. Retain data/processed/LICENSE.md with copies. Verify upstream rights before publication. No online synchronization.

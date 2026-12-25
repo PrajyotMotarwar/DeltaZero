@@ -1,0 +1,2 @@
+# Race engineer
+LangGraph supervisor → calculation or retrieval → evidence presence check. Optional providers choose a route from an allowlist. Deterministic tools retain numerical authority. The legacy engine evaluates a fixed one-stop simulation and synthetic setup forest. Unknown questions may still receive a setup summary. Regulation questions return local excerpts. Stored messages are shared and are not yet long-term reasoning memory. See OPERATIONS.md.

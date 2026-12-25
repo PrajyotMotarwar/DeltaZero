@@ -1,0 +1,130 @@
+services:
+  postgres:
+    profiles: [postgres]
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: deltazero
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      POSTGRES_DB: deltazero
+    ports:
+      - "127.0.0.1:15433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U deltazero"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:8
+    volumes:
+      - redisdata:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    ports:
+      - "127.0.0.1:6379:6379"
+
+  backend:
+    build:
+      context: ./backend
+    volumes:
+      - ./data:/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/deltazero.db}
+      PARQUET_DATA_DIR: /data/processed
+      REDIS_URL: redis://redis:6379/0
+      JOB_MODE: celery
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      OLLAMA_HOST: http://host.docker.internal:11434
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost',8000),3).close()"]
+      interval: 10s
+      retries: 10
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      # Optional PostgreSQL is selected via DATABASE_URL.
+      - redis
+
+  worker:
+    build: ./backend
+    command: celery -A app.jobs:worker worker --loglevel=warning --concurrency=2
+    volumes:
+      - ./data:/data
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/deltazero.db}
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+    depends_on:
+      backend:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mlflow:
+    profiles: [tracking]
+    image: ghcr.io/mlflow/mlflow:v3.6.0
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////tracking/mlflow.db --artifacts-destination /tracking/artifacts --allowed-hosts localhost:*,127.0.0.1:*,mlflow:*
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - tracking:/tracking
+
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:latest
+    volumes:
+      - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      - backend
+
+  grafana:
+    profiles: [monitoring]
+    image: grafana/grafana:latest
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-deltazero}
+    volumes:
+      - ./infrastructure/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    environment:
+      BACKEND_URL: http://backend:8000
+    volumes:
+      - ./src:/app/src:ro
+      - ./public:/app/public:ro
+      - ./package.json:/app/package.json:ro
+      - ./package-lock.json:/app/package-lock.json:ro
+      - ./index.html:/app/index.html:ro
+      - ./vite.config.ts:/app/vite.config.ts:ro
+      - /app/node_modules
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  tracking:
+  redisdata:
