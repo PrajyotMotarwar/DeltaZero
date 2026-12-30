@@ -79,6 +79,41 @@ export const COMPOUND_SPECS: Record<TireCompound, CompoundSpec> = {
 export const BASE_CAR_MASS_KG = 798; // dry car + driver
 export const AIR_DENSITY = 1.225; // kg/m^3
 export const MAX_ENGINE_POWER_W = 735_000; // ~985 hp simplified hybrid power
+export const MAX_ERS_DEPLOY_W = 120_000; // 120 kW MGU-K deployment limit
+export const MAX_ERS_HARVEST_J_PER_LAP = 2_000_000; // 2 MJ/lap harvest
+export const MAX_ERS_DEPLOY_J_PER_LAP = 4_000_000; // 4 MJ/lap deploy
+export const CG_HEIGHT_M = 0.28;
+export const WHEELBASE_M = 3.6;
+export const TRACK_WIDTH_M = 1.6;
+
+/**
+ * Pacejka Magic Formula (simplified normalized lateral/longitudinal force curve).
+ * B = stiffness factor, C = shape factor, D = peak factor, E = curvature factor.
+ */
+export function pacejkaMagicFormula(
+  slip: number,
+  B = 10.5,
+  C = 1.55,
+  D = 1.0,
+  E = -0.35
+): number {
+  const bx = B * slip;
+  return D * Math.sin(C * Math.atan(bx - E * (bx - Math.atan(bx))));
+}
+
+/**
+ * Longitudinal & lateral weight transfer (Newtons) from chassis accelerations.
+ */
+export function computeWeightTransfer(
+  massKg: number,
+  longAccelG: number,
+  latAccelG: number
+): { frontLoadDeltaN: number; outerLoadDeltaN: number } {
+  const g = 9.81;
+  const frontLoadDeltaN = -(massKg * longAccelG * g * CG_HEIGHT_M) / WHEELBASE_M;
+  const outerLoadDeltaN = (massKg * Math.abs(latAccelG) * g * CG_HEIGHT_M) / TRACK_WIDTH_M;
+  return { frontLoadDeltaN, outerLoadDeltaN };
+}
 
 export interface AeroForces {
   downforceN: number;
@@ -88,26 +123,41 @@ export interface AeroForces {
   aeroBalancePct: number; // % front
   clA: number;
   cdA: number;
+  cpFront: number; // qualitative pressure coefficient estimate
+  cpFloor: number;
+  cpRear: number;
 }
 
 /**
  * Rule 1 & 2:
  * More wing adds downforce and drag (corners faster, straights slower).
  * Downforce and drag grow with the square of speed (0.5 * rho * v^2 * C * A).
+ * Optional rideHeightMm and drsOpen modulate ground-effect suction and rear wing drag.
  */
-export function computeAeroForces(setup: CarSetup, speedMs: number): AeroForces {
+export function computeAeroForces(
+  setup: CarSetup,
+  speedMs: number,
+  options?: { drsOpen?: boolean; rideHeightMm?: number }
+): AeroForces {
+  const drsOpen = options?.drsOpen ?? false;
+  const rideHeightMm = options?.rideHeightMm ?? 40;
   const fwNorm = setup.frontWing / 45; // 0..1
   const rwNorm = setup.rearWing / 45; // 0..1
 
   // Underbody Venturi floor provides strong baseline downforce with low drag
-  const floorClA = 1.95;
+  // Ground effect peaks around 32–45mm ride height
+  const rhFactor = Math.max(0.72, Math.min(1.12, 1.12 - Math.abs(rideHeightMm - 36) * 0.006));
+  const floorClA = 1.95 * rhFactor;
   const frontClA = 0.55 + fwNorm * 1.15;
-  const rearClA = 0.70 + rwNorm * 1.35;
+  const rearWingClA = 0.70 + rwNorm * 1.35;
+  const rearClA = drsOpen ? rearWingClA * 0.42 : rearWingClA;
   const clA = floorClA + frontClA + rearClA;
 
-  // Induced + parasitic drag rises sharply with wing angle
+  // Induced + parasitic drag rises sharply with wing angle; DRS sheds ~28-35% of rear wing drag
   const baseCdA = 0.68;
-  const wingDrag = 0.14 * fwNorm + 0.36 * rwNorm + 0.12 * rwNorm * rwNorm;
+  const fwDrag = 0.14 * fwNorm;
+  const rwDrag = 0.36 * rwNorm + 0.12 * rwNorm * rwNorm;
+  const wingDrag = fwDrag + (drsOpen ? rwDrag * 0.32 : rwDrag);
   const cdA = baseCdA + wingDrag;
 
   const q = 0.5 * AIR_DENSITY * speedMs * speedMs;
@@ -125,6 +175,9 @@ export function computeAeroForces(setup: CarSetup, speedMs: number): AeroForces 
     aeroBalancePct,
     clA,
     cdA,
+    cpFront: Number((0.45 + fwNorm * 0.55).toFixed(2)),
+    cpFloor: Number((-1.35 * rhFactor).toFixed(2)),
+    cpRear: Number(((drsOpen ? 0.25 : 0.72) + rwNorm * 0.45).toFixed(2)),
   };
 }
 

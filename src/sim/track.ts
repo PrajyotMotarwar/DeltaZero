@@ -6,6 +6,7 @@ export interface TrackSample {
   tangent: THREE.Vector3;
   right: THREE.Vector3;
   curvature: number; // 1/R in meters^-1
+  signedCurvature: number; // positive toward the track's right vector
   sector: 1 | 2 | 3;
 }
 
@@ -77,17 +78,22 @@ function buildSamplesFromPoints(points: THREE.Vector3[], lengthMeters: number): 
     const curvature = dTan.length() / Math.max(1, arcMeters);
 
     const sector: 1 | 2 | 3 = t < 0.34 ? 1 : t < 0.68 ? 2 : 3;
-    samples.push({ t, position, tangent, right, curvature, sector });
+    samples.push({ t, position, tangent, right, curvature,
+      signedCurvature: dTan.dot(right) / Math.max(1, arcMeters), sector });
   }
 
   // Smooth curvature with a 7-point circular filter to prevent GeoJSON vertex jitter in corners
   const rawCurv = samples.map((s) => s.curvature);
+  const rawSigned = samples.map((s) => s.signedCurvature);
   for (let i = 0; i < TRACK_SAMPLES_COUNT; i++) {
     let sum = 0;
+    let signed = 0;
     for (let k = -3; k <= 3; k++) {
       sum += rawCurv[(i + k + TRACK_SAMPLES_COUNT) % TRACK_SAMPLES_COUNT];
+      signed += rawSigned[(i + k + TRACK_SAMPLES_COUNT) % TRACK_SAMPLES_COUNT];
     }
     samples[i].curvature = sum / 7;
+    samples[i].signedCurvature = signed / 7;
   }
 
   return samples;

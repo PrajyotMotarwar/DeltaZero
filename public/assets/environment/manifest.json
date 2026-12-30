@@ -1,0 +1,54 @@
+{
+  "schema": "deltazero-asset-manifest/v1",
+  "workflow": "Tripo 3D (external GLB/glTF export) — no paid jobs run without explicit confirmation",
+  "target_engine": "Three.js / React Three Fiber (Right-Handed Y-Up, meters, glTF 2.0 binary)",
+  "existing_car_assets": [
+    "/assets/cars/2026_redbull_rb22.glb",
+    "/assets/cars/2026-mclaren-mcl40.glb",
+    "/assets/cars/2018-ferrari-sf71h.glb",
+    "/assets/cars/2026-audi-r26.glb",
+    "/assets/cars/2026-aston-martin-amr26.glb"
+  ],
+  "planned_environment_exports": [
+    {
+      "id": "grandstand-monza-tiered",
+      "output_path": "/assets/environment/grandstand-monza-tiered.glb",
+      "status": "planned (using procedural GrandstandStructure fallback)",
+      "poly_budget_tris": 18000,
+      "scale_m": [26, 7.5, 9],
+      "pbr_maps": ["albedo", "normal", "roughness", "metalness"]
+    },
+    {
+      "id": "pit-garage-modern-f1",
+      "output_path": "/assets/environment/pit-garage-modern-f1.glb",
+      "status": "planned (using procedural pit building fallback)",
+      "poly_budget_tris": 22000,
+      "scale_m": [38, 5, 8],
+      "pbr_maps": ["albedo", "normal", "roughness", "metalness"]
+    },
+    {
+      "id": "start-finish-gantry",
+      "output_path": "/assets/environment/start-finish-gantry.glb",
+      "status": "planned (using procedural gantry fallback)",
+      "poly_budget_tris": 8000,
+      "scale_m": [15, 7, 1.5],
+      "pbr_maps": ["albedo", "normal", "roughness", "metalness"]
+    },
+    {
+      "id": "parkland-tree-oak",
+      "output_path": "/assets/environment/parkland-tree-oak.glb",
+      "status": "planned (using instanced RealisticTrees fallback)",
+      "poly_budget_tris": 3500,
+      "scale_m": [6, 9, 6],
+      "pbr_maps": ["albedo", "normal", "roughness"]
+    },
+    {
+      "id": "tecpro-barrier-segment",
+      "output_path": "/assets/environment/tecpro-barrier-segment.glb",
+      "status": "planned (using procedural barrier fallback)",
+      "poly_budget_tris": 1200,
+      "scale_m": [4, 1.1, 0.8],
+      "pbr_maps": ["albedo", "normal", "roughness"]
+    }
+  ]
+}

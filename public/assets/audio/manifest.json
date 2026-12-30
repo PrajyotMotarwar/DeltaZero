@@ -1,0 +1,18 @@
+{
+  "schema": "deltazero-audio-manifest/v1",
+  "workflow": "Higgsfield approved audio exports — drop files into /public/assets/audio/ to replace procedural Web Audio synth",
+  "runtime_engine": "src/audio/racingAudio.ts (Web Audio API with procedural fallback)",
+  "planned_assets": [
+    { "id": "engine_idle", "path": "/assets/audio/engine_idle.mp3", "loop": true, "status": "planned (synth fallback active)" },
+    { "id": "engine_high_rpm", "path": "/assets/audio/engine_high_rpm.mp3", "loop": true, "status": "planned (synth fallback active)" },
+    { "id": "turbo_mguk_whine", "path": "/assets/audio/turbo_mguk_whine.mp3", "loop": true, "status": "planned (synth fallback active)" },
+    { "id": "gear_shift_up", "path": "/assets/audio/gear_shift_up.mp3", "loop": false, "status": "planned (synth fallback active)" },
+    { "id": "gear_shift_down", "path": "/assets/audio/gear_shift_down.mp3", "loop": false, "status": "planned (synth fallback active)" },
+    { "id": "tire_squeal", "path": "/assets/audio/tire_squeal.mp3", "loop": true, "status": "planned (synth fallback active)" },
+    { "id": "kerb_impact", "path": "/assets/audio/kerb_impact.mp3", "loop": false, "status": "planned (synth fallback active)" },
+    { "id": "wind_rush", "path": "/assets/audio/wind_rush.mp3", "loop": true, "status": "planned (synth fallback active)" },
+    { "id": "rain_ambience", "path": "/assets/audio/rain_ambience.mp3", "loop": true, "status": "planned (synth fallback active)" },
+    { "id": "pit_limiter_beep", "path": "/assets/audio/pit_limiter_beep.mp3", "loop": true, "status": "planned (synth fallback active)" },
+    { "id": "start_lights", "path": "/assets/audio/start_lights.mp3", "loop": false, "status": "planned (synth fallback active)" }
+  ]
+}

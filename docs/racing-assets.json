@@ -1,0 +1,14 @@
+{
+  "coordinateSystem": { "units": "meters", "up": "+Y", "carForward": "+Z" },
+  "exports": [
+    { "id": "formula-car", "path": "public/assets/cars/formula-car.glb", "status": "planned", "source": "Tripo or authored", "notes": "Separate wheels, wings and halo; PBR materials" },
+    { "id": "formula-wheel", "path": "public/assets/cars/formula-wheel.glb", "status": "planned", "source": "Tripo or authored", "notes": "Origin at axle center" },
+    { "id": "grandstand", "path": "public/assets/environment/grandstand.glb", "status": "planned", "source": "Tripo or authored" },
+    { "id": "pit-garage", "path": "public/assets/environment/pit-garage.glb", "status": "planned", "source": "Tripo or authored" },
+    { "id": "barrier", "path": "public/assets/tracks/barrier.glb", "status": "planned", "source": "Tripo or authored" },
+    { "id": "tree", "path": "public/assets/environment/tree.glb", "status": "planned", "source": "Tripo or authored" },
+    { "id": "asphalt", "path": "public/assets/textures/asphalt", "status": "planned", "source": "licensed or procedural", "notes": "Albedo, normal, roughness and optional AO" }
+  ],
+  "audioManifest": "public/assets/audio/manifest.json",
+  "audioSource": "Approved Higgsfield exports or other licensed recordings"
+}
