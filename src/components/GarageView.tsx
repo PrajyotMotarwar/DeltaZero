@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { CAR_PARTS_INFO, CarModel3D, type LiveryFinish } from './CarModel3D';
 import { GlbCarMesh } from './GlbCarMesh';
+import { AssetLoadBadge } from './AssetLoadBadge';
 import { useCarAssets } from '../data/carAssets';
 import { PostProcessingPipeline, StudioEnvironment } from '../three/PostProcessingPipeline';
 import {
@@ -435,6 +436,17 @@ export const GarageView: React.FC<GarageViewProps> = ({
               <GlbCarMesh
                 url={activeCar.url}
                 position={compareMode ? [-1.5, 0, 0] : [0, 0, 0]}
+                fallback={
+                  <group position={compareMode ? [-1.5, 0, 0] : [0, 0, 0]}>
+                    <CarModel3D
+                      setup={setup}
+                      interactive={false}
+                      liveryPrimary={customPrimary}
+                      liveryAccent={customAccent}
+                      vehicleClass={vehicleClass}
+                    />
+                  </group>
+                }
               />
               {compareMode && compareCar.url && (
                 <GlbCarMesh url={compareCar.url} position={[1.5, 0, 0]} />
@@ -529,6 +541,18 @@ export const GarageView: React.FC<GarageViewProps> = ({
 
         <CameraRig preset={cameraPreset} compareMode={compareMode} transitionTrigger={camTrigger} />
       </Canvas>
+
+      {/* Real-progress GLB loader badge */}
+      {!isProceduralMode && activeCar.url && (
+        <AssetLoadBadge
+          urls={
+            compareMode && compareCar.url
+              ? [activeCar.url, compareCar.url]
+              : [activeCar.url]
+          }
+          className="absolute bottom-3 right-3 z-20"
+        />
+      )}
 
       {/* Bottom info card */}
       <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md z-10 glass-panel rounded-xl p-3.5">

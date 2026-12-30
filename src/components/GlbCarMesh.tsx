@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react';
-import { useGLTF } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useEffect, useState } from 'react';
+import type * as THREE from 'three';
+import { getNormalizedGlbGroup, loadGlbAsset } from '../three/assetLoader';
 
 interface GlbCarMeshProps {
   url: string;
@@ -8,41 +8,46 @@ interface GlbCarMeshProps {
   rotation?: [number, number, number];
   castShadow?: boolean;
   targetLength?: number;
+  fallback?: React.ReactNode;
 }
 
+/**
+ * Non-blocking cached GLB car renderer.
+ * Uses real byte-level progress via assetLoader (no Suspense blanking),
+ * caches normalized Box3 bounds across tab switches, and shows fallback immediately.
+ */
 export const GlbCarMesh: React.FC<GlbCarMeshProps> = ({
   url,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   castShadow = true,
   targetLength = 5.2,
+  fallback = null,
 }) => {
-  const { scene } = useGLTF(url);
+  const [group, setGroup] = useState<THREE.Group | null>(null);
 
-  const normalized = useMemo(() => {
-    const clone = scene.clone(true);
-    const box = new THREE.Box3().setFromObject(clone);
-    const size = new THREE.Vector3();
-    box.getSize(size);
+  useEffect(() => {
+    let cancelled = false;
+    setGroup(null);
 
-    const maxDim = Math.max(size.x, size.y, size.z, 0.001);
-    const scale = targetLength / maxDim; // Normalize F1 car length to ~5.2m
-    clone.scale.setScalar(scale);
+    loadGlbAsset(url)
+      .then((gltf) => {
+        if (cancelled) return;
+        const normalized = getNormalizedGlbGroup(url, gltf, targetLength, castShadow);
+        setGroup(normalized);
+      })
+      .catch(() => {
+        if (!cancelled) setGroup(null);
+      });
 
-    // Recompute bounds after scaling and seat wheels cleanly on y=0
-    const scaledBox = new THREE.Box3().setFromObject(clone);
-    const scaledCenter = new THREE.Vector3();
-    scaledBox.getCenter(scaledCenter);
-    clone.position.set(-scaledCenter.x, -scaledBox.min.y, -scaledCenter.z);
+    return () => {
+      cancelled = true;
+    };
+  }, [url, targetLength, castShadow]);
 
-    clone.traverse((child) => {
-      if ((child as THREE.Mesh).isMesh) {
-        child.castShadow = castShadow;
-        child.receiveShadow = true;
-      }
-    });
-    return clone;
-  }, [scene, castShadow, targetLength]);
+  if (!group) {
+    return <>{fallback}</>;
+  }
 
-  return <primitive object={normalized} position={position} rotation={rotation} />;
+  return <primitive object={group} position={position} rotation={rotation} />;
 };

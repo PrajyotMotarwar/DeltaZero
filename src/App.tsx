@@ -17,6 +17,7 @@ import { TelemetryCharts } from './components/TelemetryCharts';
 import { TelemetryPanel } from './components/TelemetryPanel';
 import { F1_TEAMS, type F1Circuit } from './data/f1Catalog';
 import { SimulationEngine } from './sim/engine';
+import { preloadGlbAsset } from './three/assetLoader';
 import {
   BASELINE_SETUP,
   type CameraMode,
@@ -101,6 +102,11 @@ export function App() {
     fetch('/api/v1/health')
       .then((r) => setBackendOnline(r.ok))
       .catch(() => setBackendOnline(false));
+    // Quietly preload the primary F1 GLB model in background after initial paint
+    const timer = window.setTimeout(() => {
+      preloadGlbAsset('/assets/cars/2026_redbull_rb22.glb');
+    }, 1200);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const activeTeam = F1_TEAMS.find((t) => t.id === selectedTeamId) ?? F1_TEAMS[0];

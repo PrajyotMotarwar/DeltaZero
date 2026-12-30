@@ -5,6 +5,7 @@ import { Camera, Map as MapIcon, MapPin, Pause, Play, RotateCcw, Volume2, Volume
 import { RacingAudioEngine } from '../audio/racingAudio';
 import { CarModel3D } from './CarModel3D';
 import { GlbCarMesh } from './GlbCarMesh';
+import { AssetLoadBadge } from './AssetLoadBadge';
 import { CircuitMap2D } from './CircuitMap2D';
 import { LapComparison } from './LapComparison';
 import { RaceAudioControl } from './RaceAudioControl';
@@ -999,6 +1000,10 @@ export const CircuitView: React.FC<CircuitViewProps> = React.memo(
               />
             </Canvas>
             <CircuitMap2D feature={activeFeature} engine={engine} mode="mini" />
+            <AssetLoadBadge
+              urls={[PLAYER_GLB_URL, ...Object.values(AI_GLB_URLS)]}
+              className="absolute bottom-14 left-3 z-20"
+            />
             {/* Broadcast Status Strip */}
             <div className="pointer-events-none absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-1.5">
               <div className="glass-panel px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-[11px] font-mono-tech font-bold">
